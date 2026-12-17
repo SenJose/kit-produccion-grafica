@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Kit de Producción Gráfica: guías para Canva, composición de personajes, marca de agua anti-recorte y prompts de escena. 100% local.">
+  <title>Kit de Producción Gráfica</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%237C5CFF"/><stop offset="1" stop-color="%2322D3EE"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(%23g)"/></svg>'>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======================= CABECERA ======================= -->
+  <header class="cabecera">
+    <div class="marca">
+      <div class="logo">KPG</div>
+      <div>
+        <h1>Kit de Producción Gráfica</h1>
+        <p>Guías para Canva · Composición · Marca de agua · Prompts — todo en tu navegador</p>
+      </div>
+    </div>
+    <span class="distintivo">v1.0 · MIT · 100 % local</span>
+  </header>
+
+  <!-- ======================= PESTAÑAS ======================= -->
+  <nav class="pestanas" aria-label="Módulos del kit">
+    <button class="pestana activo" data-modulo="1">1 · Base y guías</button>
+    <button class="pestana" data-modulo="2">2 · Composición</button>
+    <button class="pestana" data-modulo="3">3 · Par limpio / agua</button>
+    <button class="pestana" data-modulo="4">4 · Prompt de escena</button>
+  </nav>
+
+  <main>
+
+    <!-- ==================== MÓDULO 1: BASES Y GUÍAS ==================== -->
+    <section id="modulo-1" class="modulo activo">
+      <div class="rejilla-modulo">
+        <div class="tarjeta">
+          <h2>Generador de bases y capas guía</h2>
+          <p class="nota">
+            Crea la plantilla de referencia para Canva (zonas seguras y muertas) y la
+            base limpia en el tamaño exacto. Sube la guía a Canva como primera capa
+            y diseña por encima de ella.
+          </p>
+
+          <label for="m1-formato">Formato de la pieza</label>
+          <select id="m1-formato"></select>
+          <p id="m1-descripcion" class="nota descripcion"></p>
+
+          <div id="m1-personalizado" class="oculto">
+            <div class="fila-doble">
+              <div>
+                <label for="m1-ancho">Ancho (px)</label>
+                <input type="number" id="m1-ancho" value="1080" min="64" max="6000">
+              </div>
+              <div>
+                <label for="m1-alto">Alto (px)</label>
+                <input type="number" id="m1-alto" value="1080" min="64" max="6000">
+              </div>
+            </div>
+          </div>
+
+          <label for="m1-color-base">Color de la base limpia</label>
+          <input type="color" id="m1-color-base" value="#ffffff">
+
+          <h3>Guías incluidas en este formato</h3>
+          <ul id="m1-lista-guias" class="lista-guias"></ul>
+
+          <div class="fila-botones">
+            <button id="m1-exportar-guia" class="boton boton-primario">Exportar plantilla guía (PNG)</button>
+            <button id="m1-exportar-limpia" class="boton">Exportar base limpia (PNG)</button>
+          </div>
+          <p id="m1-aviso" class="aviso oculto"></p>
+        </div>
+
+        <div class="tarjeta tarjeta-canvas">
+          <h2>Previsualización</h2>
+          <div class="zona-canvas">
+            <canvas id="m1-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <p class="nota">La cuadrícula de ajedrez indica transparencia: así se verá la plantilla guía en Canva.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 2: COMPOSICIÓN ==================== -->
+    <section id="modulo-2" class="modulo">
+      <div class="rejilla-modulo">
+        <div class="tarjeta">
+          <h2>Composición rápida de personajes</h2>
+          <p class="nota">
+            Sube un PNG transparente (personaje, mascota o logo), colócalo sobre una
+            base limpia y verifica con las guías que no tapa zonas muertas ni corta
+            extremidades. El escalado es proporcional: nunca se deforma.
+          </p>
+
+          <label class="zona-soltar" id="m2-zona-soltar" for="m2-archivo">
+            <strong>Arrastra aquí tu PNG transparente</strong>
+            <span>o haz clic para elegir el archivo</span>
+          </label>
+          <input type="file" id="m2-archivo" accept="image/png,image/jpeg,image/webp">
+          <p id="m2-info" class="nota">Aún no has cargado ningún personaje.</p>
+
+          <label for="m2-formato">Formato de destino</label>
+          <select id="m2-formato"></select>
+          <div id="m2-personalizado" class="oculto">
+            <div class="fila-doble">
+              <div>
+                <label for="m2-ancho">Ancho (px)</label>
+                <input type="number" id="m2-ancho" value="1080" min="64" max="6000">
+              </div>
+              <div>
+                <label for="m2-alto">Alto (px)</label>
+                <input type="number" id="m2-alto" value="1080" min="64" max="6000">
+              </div>
+            </div>
+          </div>
+
+          <label for="m2-escala">Escala del personaje — <output id="m2-escala-valor">100 %</output></label>
+          <input type="range" id="m2-escala" min="5" max="500" value="100">
+
+          <fieldset>
+            <legend>Fondo de la base</legend>
+            <div class="fila-radio">
+              <label><input type="radio" name="m2-fondo" value="transparente"> Transparente</label>
+              <label><input type="radio" name="m2-fondo" value="color" checked> Color plano</label>
+              <label><input type="radio" name="m2-fondo" value="degradado"> Degradado suave</label>
+            </div>
+            <label for="m2-color-fondo">Color del fondo</label>
+            <input type="color" id="m2-color-fondo" value="#ffffff">
+          </fieldset>
+
+          <label class="fila-check">
+            <input type="checkbox" id="m2-sombra" checked>
+            <span>Sombra de contacto suave (evita el efecto pegatina)</span>
+          </label>
+          <label class="fila-check">
+            <input type="checkbox" id="m2-ver-guias" checked>
+            <span>Mostrar guías del formato (verificación visual)</span>
+          </label>
+
+          <div class="fila-botones">
+            <button id="m2-centrar" class="boton">Centrado óptico</button>
+            <button id="m2-exportar" class="boton boton-primario">Exportar composición (PNG)</button>
+          </div>
+          <p id="m2-aviso" class="aviso oculto"></p>
+        </div>
+
+        <div class="tarjeta tarjeta-canvas">
+          <h2>Lienzo de composición</h2>
+          <div class="zona-canvas">
+            <canvas id="m2-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <p class="nota">Arrastra el personaje con el ratón o el dedo para ajustar su posición al milímetro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 3: PAR LIMPIO / AGUA ==================== -->
+    <section id="modulo-3" class="modulo">
+      <div class="rejilla-modulo">
+        <div class="tarjeta">
+          <h2>Par espejo: versión limpia + versión protegida</h2>
+          <p class="nota">
+            Carga el diseño terminado exportado de Canva y genera las dos versiones de
+            entrega: la <strong>LIMPIA</strong> para el cliente y la <strong>AGUA</strong> para
+            muestras y avances. La marca de agua se repite en diagonal por todo el
+            lienzo: no hay esquina que se pueda recortar para eliminarla.
+          </p>
+
+          <label class="zona-soltar" id="m3-zona-soltar" for="m3-archivo">
+            <strong>Arrastra aquí el PNG / JPG final de Canva</strong>
+            <span>o haz clic para elegir el archivo</span>
+          </label>
+          <input type="file" id="m3-archivo" accept="image/png,image/jpeg,image/webp">
+          <p id="m3-info" class="nota">Aún no has cargado ninguna imagen.</p>
+
+          <h3>Nombre de los archivos de entrega</h3>
+          <div class="fila-triple">
+            <div>
+              <label for="m3-proyecto">Proyecto</label>
+              <input type="text" id="m3-proyecto" value="PROYECTO">
+            </div>
+            <div>
+              <label for="m3-pieza">Pieza</label>
+              <input type="text" id="m3-pieza" value="pieza">
+            </div>
+            <div>
+              <label for="m3-version">Versión</label>
+              <input type="text" id="m3-version" value="v01">
+            </div>
+          </div>
+          <p id="m3-nombres" class="chip-nombres">PROYECTO_pieza_v01_LIMPIO.png · PROYECTO_pieza_v01_AGUA.png</p>
+
+          <h3>Marca de agua</h3>
+          <label for="m3-texto">Texto de la marca</label>
+          <input type="text" id="m3-texto" value="Samuel-BLOxZA">
+
+          <label for="m3-opacidad">Opacidad — <output id="m3-opacidad-valor">16 %</output></label>
+          <input type="range" id="m3-opacidad" min="4" max="60" value="16">
+
+          <label for="m3-tamano">Tamaño del texto — <output id="m3-tamano-valor">34 px</output></label>
+          <input type="range" id="m3-tamano" min="16" max="80" value="34">
+
+          <label for="m3-angulo">Ángulo de la diagonal — <output id="m3-angulo-valor">-30°</output></label>
+          <input type="range" id="m3-angulo" min="-80" max="0" value="-30">
+
+          <label for="m3-color">Color de la marca</label>
+          <select id="m3-color">
+            <option value="claro">Claro (para fondos oscuros)</option>
+            <option value="oscuro">Oscuro (para fondos claros)</option>
+          </select>
+
+          <div class="fila-botones">
+            <button id="m3-exportar-limpio" class="boton">Exportar LIMPIO</button>
+            <button id="m3-exportar-agua" class="boton boton-primario">Exportar AGUA</button>
+          </div>
+          <p id="m3-aviso" class="aviso oculto"></p>
+        </div>
+
+        <div class="tarjeta tarjeta-canvas">
+          <h2>Previsualización con marca</h2>
+          <div class="zona-canvas">
+            <canvas id="m3-canvas" width="960" height="540"></canvas>
+          </div>
+          <p class="nota">La previsualización y las exportaciones se generan siempre a resolución completa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 4: PROMPTS DE ESCENA ==================== -->
+    <section id="modulo-4" class="modulo">
+      <div class="rejilla-modulo rejilla-unica">
+        <div class="tarjeta">
+          <h2>Prompt de escena para generadores de IA</h2>
+          <p class="nota">
+            Genera prompts profesionales solo para fondos y escenas con profundidad.
+            La regla de oro del kit: <strong>ningún texto en la IA</strong>. Toda la
+            tipografía se añade después en Canva, sin errores ortográficos ni
+            bordes de pegatina.
+          </p>
+
+          <div class="fila-doble">
+            <div>
+              <label for="m4-tipo">Tipo de pieza</label>
+              <select id="m4-tipo"></select>
+            </div>
+            <div>
+              <label for="m4-atmosfera">Atmósfera e iluminación</label>
+              <select id="m4-atmosfera"></select>
+            </div>
+          </div>
+
+          <label for="m4-industria">Industria del cliente</label>
+          <select id="m4-industria"></select>
+          <input type="text" id="m4-industria-otra" class="oculto" placeholder="Describe la industria (idealmente en inglés para el prompt EN)">
+
+          <h3>Paleta de 3 colores</h3>
+          <div class="fila-triple">
+            <div>
+              <label for="m4-color-1">Dominante</label>
+              <input type="color" id="m4-color-1" value="#7C5CFF">
+            </div>
+            <div>
+              <label for="m4-color-2">Secundario</label>
+              <input type="color" id="m4-color-2" value="#22D3EE">
+            </div>
+            <div>
+              <label for="m4-color-3">Acento</label>
+              <input type="color" id="m4-color-3" value="#F2C14E">
+            </div>
+          </div>
+
+          <label class="fila-check">
+            <input type="checkbox" id="m4-referencia">
+            <span>Adjuntaré una imagen de referencia al generador</span>
+          </label>
+
+          <label for="m4-notas">Notas extra (opcional)</label>
+          <textarea id="m4-notas" rows="2" placeholder="Ej: ambientado en un mercado nocturno, con vapor y luces cálidas"></textarea>
+
+          <div class="fila-botones">
+            <button id="m4-generar" class="boton boton-primario">Generar prompt</button>
+          </div>
+          <p id="m4-aviso" class="aviso oculto"></p>
+        </div>
+
+        <div id="m4-salida" class="oculto">
+          <div class="tarjeta">
+            <div class="cabecera-salida">
+              <h3>Prompt en inglés (Midjourney · DALL·E · Stable Diffusion)</h3>
+              <button class="boton boton-fantasma" data-copiar="#m4-prompt-en">Copiar</button>
+            </div>
+            <textarea id="m4-prompt-en" rows="7" readonly></textarea>
+          </div>
+
+          <div class="tarjeta">
+            <div class="cabecera-salida">
+              <h3>Prompt en español (modelos que entienden español)</h3>
+              <button class="boton boton-fantasma" data-copiar="#m4-prompt-es">Copiar</button>
+            </div>
+            <textarea id="m4-prompt-es" rows="7" readonly></textarea>
+          </div>
+
+          <div class="tarjeta">
+            <div class="cabecera-salida">
+              <h3>Prompt negativo (campo negative prompt)</h3>
+              <button class="boton boton-fantasma" data-copiar="#m4-prompt-neg">Copiar</button>
+            </div>
+            <textarea id="m4-prompt-neg" rows="4" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= PIE ======================= -->
+  <footer class="pie">
+    <p>
+      Kit de Producción Gráfica · código libre bajo licencia
+      <a href="LICENSE" target="_blank" rel="noopener">MIT</a> ·
+      <a href="README.md" target="_blank" rel="noopener">Documentación</a>
+    </p>
+    <p class="nota">Tus imágenes se procesan solo dentro de tu navegador: nada se sube a ningún servidor.</p>
+  </footer>
+
+  <noscript>
+    <p style="text-align:center;color:#ff5d6c;padding:1rem">
+      Este kit necesita JavaScript para funcionar (todo el procesamiento es local).
+    </p>
+  </noscript>
+
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
