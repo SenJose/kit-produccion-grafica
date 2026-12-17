@@ -489,7 +489,8 @@ function pintarFondoM2(ctx, ancho, alto) {
 /** Sombra de contacto suave bajo los pies del personaje (elipse con degradado radial). */
 function pintarSombraM2(ctx) {
   if (!M2.img || !$("#m2-sombra").checked) return;
-  const tipo = (document.querySelector('input[name="m2-fondo"]:checked') || {}).value;
+  if (!(document.querySelector('input[name="m2-fondo"]:checked') || {}).value) return;
+  const tipo = document.querySelector('input[name="m2-fondo"]:checked').value;
   if (tipo === "transparente") return; // sobre transparencia la sombra no aporta
 
   const cfg = PRESETS.composicion.sombra;
